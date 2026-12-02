@@ -55,5 +55,9 @@ jobs:
       - name: Setup Application
         run: composer setup
 
+      # An empty secret from .env.example is not the unset value the tests expect.
+      - name: Drop empty health secret
+        run: sed -i '/^HEALTH_JSON_SECRET=$/d' .env
+
       - name: Run CI Checks
         run: composer ci:check
