@@ -29,6 +29,7 @@ jobs:
       DB_PORT: 5432
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      BACKUP_NOTIFICATION_EMAIL: ci@example.com
 
     steps:
       - name: Checkout code
